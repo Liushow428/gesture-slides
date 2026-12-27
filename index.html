@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手勢簡報</title>
+  <meta name="description" content="在瀏覽器開啟 PDF 或 PowerPoint，用鏡頭和手勢翻頁、當雷射筆、畫重點。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23224a3c'/><path d='M12 27V6M20 27V6M8 27h16' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main id="home">
+  <header>
+    <h1>手勢簡報</h1>
+    <p>對著鏡頭揮手翻頁，食指就是雷射筆。簡報和鏡頭畫面都留在你的電腦，不會上傳。</p>
+  </header>
+
+  <section id="screen" aria-label="選擇簡報">
+    <div id="screen-start">
+      <p class="invite">把簡報拖到這裡</p>
+      <div class="picks">
+        <button class="primary" id="pick-file">選擇簡報</button>
+        <button id="pick-folder">開啟資料夾</button>
+      </div>
+      <p class="formats">PDF、PPTX 或圖片。PDF 的版面最準確。</p>
+      <button class="link" id="practice">還沒用過？先練習手勢</button>
+    </div>
+    <div id="screen-folder" hidden>
+      <div class="folder-head">
+        <h2 id="folder-name"></h2>
+        <button class="link" id="folder-back">選別的簡報</button>
+      </div>
+      <ul id="folder-list"></ul>
+      <p id="folder-empty" hidden>這個資料夾裡沒有 PDF、PPTX 或圖片。舊版 .ppt 要先另存成 PDF。</p>
+    </div>
+    <p id="home-error" role="alert"></p>
+    <input type="file" id="file-input" accept=".pdf,.pptx,.ppt,image/*" multiple hidden>
+    <input type="file" id="folder-input" webkitdirectory hidden>
+  </section>
+
+  <section class="board" aria-label="手勢說明">
+    <ul id="gestures"></ul>
+  </section>
+</main>
+
+<section id="show" hidden aria-label="放映">
+  <div id="stage">
+    <div id="slide"></div>
+    <canvas id="ink"></canvas>
+    <div class="laser-layer"><div id="laser" hidden></div></div>
+    <div id="black" hidden></div>
+  </div>
+
+  <aside id="camera" data-state="loading" aria-label="鏡頭">
+    <canvas id="camera-view" width="640" height="480"></canvas>
+    <div class="camera-status"><strong id="lock-state">已鎖定</strong><span id="pose"></span></div>
+    <div class="camera-alert">
+      <p id="camera-message" role="status"></p>
+      <button id="camera-retry">再試一次</button>
+    </div>
+  </aside>
+
+  <footer id="bar">
+    <div class="deck-info"><span id="deck-title"></span><small id="deck-note"></small></div>
+    <div class="pager">
+      <button id="prev">上一頁</button>
+      <output id="page-now"></output>
+      <button id="next">下一頁</button>
+    </div>
+    <div class="tools">
+      <button id="camera-toggle">隱藏鏡頭</button>
+      <button id="open-settings">設定</button>
+      <button class="primary" id="fullscreen">全螢幕放映</button>
+      <button id="end">結束</button>
+    </div>
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">設定</h2>
+    <label>揮手靈敏度
+      <span class="range"><small>大力揮</small><input type="range" id="set-swipe" min="0.8" max="1.9" step="0.1"><small>輕輕揮</small></span>
+    </label>
+    <label>鏡頭放大 <output id="zoom-value"></output>
+      <input type="range" id="set-zoom" min="1" max="2.5" step="0.1">
+      <small>站得遠、偵測不到手時調高。</small>
+    </label>
+    <label class="check"><input type="checkbox" id="set-reverse"> 往上揮改成上一頁</label>
+    <label class="check"><input type="checkbox" id="set-enhance"> 環境太暗時自動提亮</label>
+    <h3>鍵盤也能操作</h3>
+    <dl>
+      <div><dt>方向鍵</dt><dd>翻頁</dd></div><div><dt>F</dt><dd>全螢幕</dd></div>
+      <div><dt>B</dt><dd>黑畫面</dd></div><div><dt>E</dt><dd>清除筆跡</dd></div>
+      <div><dt>L</dt><dd>開始或鎖定控制</dd></div><div><dt>C</dt><dd>顯示或隱藏鏡頭</dd></div>
+    </dl>
+    <form method="dialog"><button type="button" class="link" id="settings-reset">恢復預設值</button><button class="primary">完成</button></form>
+  </dialog>
+</section>
+
+<noscript>這個網頁需要 JavaScript 才能播放簡報。</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
